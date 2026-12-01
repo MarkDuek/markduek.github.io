@@ -235,6 +235,23 @@ import ShaderCanvas from "../components/ShaderCanvas.astro";
     outline-offset: 4px;
   }
 
+  @media (prefers-reduced-motion: no-preference) {
+    @keyframes land-in {
+      from { opacity: 0; transform: translateY(0.75rem); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .site-label,
+    .about,
+    .social-links {
+      animation: land-in 700ms both;
+    }
+
+    .about { animation-delay: 1.05s; }
+    .social-links { animation-delay: 1.25s; }
+    .site-label { animation-delay: 1.45s; }
+  }
+
   @media (max-height: 550px) {
     .identity {
       padding-block: 1rem;
