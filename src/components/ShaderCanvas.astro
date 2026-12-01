@@ -4,7 +4,7 @@ import fragmentSource from "../shaders/landing/background.frag?raw";
 import renderer from "../scripts/topography.js?raw";
 ---
 
-<div class="topography" id="topography" data-state="fallback">
+<div class="topography" id="topography" data-state="loading">
   <svg
     class="fallback"
     viewBox="0 0 1000 1000"
@@ -21,6 +21,7 @@ import renderer from "../scripts/topography.js?raw";
   </svg>
   <canvas id="terrain-canvas" aria-hidden="true"></canvas>
 </div>
+<noscript><style>#topography .fallback { visibility: visible; }</style></noscript>
 
 <script is:inline id="terrain-vertex" type="x-shader/x-vertex" set:html={vertexSource} />
 <script is:inline id="terrain-fragment" type="x-shader/x-fragment" set:html={fragmentSource} />
@@ -54,7 +55,8 @@ import renderer from "../scripts/topography.js?raw";
     visibility: visible;
   }
 
-  [data-state="ready"] .fallback {
+  [data-state="ready"] .fallback,
+  [data-state="loading"] .fallback {
     visibility: hidden;
   }
 </style>

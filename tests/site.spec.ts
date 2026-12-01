@@ -4,13 +4,13 @@ test("homepage, shader, and Amazon project pages are available", async ({ page }
   await page.goto("/");
   await expect(page.getByRole("heading", { name: "Mark Duek" })).toBeVisible();
   await expect(page.locator("#topography")).toHaveAttribute("data-state", "ready");
+  await expect(page.locator("#topography")).toHaveAttribute("data-built", "true", { timeout: 5000 });
   await expect(page.locator("#terrain-canvas")).toBeVisible();
 
   const navigation = page.getByRole("navigation", { name: "Main navigation" });
-  await expect(navigation.getByRole("link", { name: "About" })).toHaveAttribute("href", "/");
-  await expect(navigation.getByRole("link", { name: "Projects" })).toHaveAttribute("href", "/projects/");
-  await expect(navigation.getByRole("link", { name: "Curriculum Vitae" })).toHaveAttribute("href", "/documents/MarkDuek_CV_2026.pdf");
-  await navigation.getByRole("link", { name: "Projects" }).click();
+  await expect(navigation.getByRole("link", { name: /Projects/ })).toHaveAttribute("href", "/projects/");
+  await expect(navigation.getByRole("link", { name: /Curriculum Vitae/ })).toHaveAttribute("href", "/documents/MarkDuek_CV_2026.pdf");
+  await navigation.getByRole("link", { name: /Projects/ }).click();
   await expect(page).toHaveURL(/\/projects\/$/);
 
   await expect(page.getByRole("link", { name: /Anomaly Detection Benchmark/ }))

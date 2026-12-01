@@ -12,7 +12,10 @@ function start() {
     stencil: false,
     powerPreference: "low-power",
   });
-  if (!context || !context.getExtension("OES_standard_derivatives")) return;
+  if (!context || !context.getExtension("OES_standard_derivatives")) {
+    surface.dataset.state = "fallback";
+    return;
+  }
   const gl = context;
 
   /** @param {number} type @param {string} source */
@@ -55,9 +58,14 @@ function start() {
 
   const resolution = gl.getUniformLocation(program, "u_resolution");
   const time = gl.getUniformLocation(program, "u_time");
+  const build = gl.getUniformLocation(program, "u_build");
   const pointer = gl.getUniformLocation(program, "u_pointer");
   const pressure = gl.getUniformLocation(program, "u_strength");
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
+  const buildDelay = 0.25;
+  const buildDuration = 1.1;
+  let buildComplete = motion.matches;
+  surface.dataset.built = String(buildComplete);
   const events = new AbortController();
   const listenerOptions = { passive: true, signal: events.signal };
   const pixelScale = gl.getUniformLocation(program, "u_pixel_scale");
@@ -95,7 +103,18 @@ function start() {
   let active = false;
 
   function draw() {
-    gl.uniform1f(time, motion.matches ? 0 : elapsed);
+    if (motion.matches && !buildComplete) {
+      buildComplete = true;
+      surface.dataset.built = "true";
+    }
+    const animationTime = Math.max(0, elapsed - buildDelay);
+    const buildProgress = buildComplete ? 1 : Math.min(animationTime / buildDuration, 1);
+    gl.uniform1f(build, buildProgress);
+    if (buildProgress === 1 && !buildComplete) {
+      buildComplete = true;
+      surface.dataset.built = "true";
+    }
+    gl.uniform1f(time, motion.matches ? 0 : animationTime);
     gl.uniform4f(pointer, px, py, motion.matches ? 0 : vx, motion.matches ? 0 : vy);
     gl.uniform1f(pressure, motion.matches ? 0 : strength);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
