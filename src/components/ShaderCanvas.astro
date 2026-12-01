@@ -4,7 +4,7 @@ import fragmentSource from "../shaders/landing/background.frag?raw";
 import renderer from "../scripts/topography.js?raw";
 ---
 
-<div class="topography" id="topography" data-state="fallback">
+<div class="topography" id="topography" data-state="loading">
   <svg
     class="fallback"
     viewBox="0 0 1000 1000"
@@ -54,7 +54,8 @@ import renderer from "../scripts/topography.js?raw";
     visibility: visible;
   }
 
-  [data-state="ready"] .fallback {
+  [data-state="ready"] .fallback,
+  [data-state="loading"] .fallback {
     visibility: hidden;
   }
 </style>

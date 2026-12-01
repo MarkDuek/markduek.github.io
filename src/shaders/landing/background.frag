@@ -60,12 +60,10 @@ void main() {
   vec2 center1 = extent * vec2(0.92, 0.53) + 0.06 * vec2(cos(t * 0.8), sin(t));
   vec2 center2 = extent * vec2(0.69, 0.85) + 0.04 * vec2(sin(t * 0.7), -cos(t));
   vec2 center3 = extent * vec2(1.12, 0.12);
-  float hill0 = hill(q, center0, vec2(0.23, 0.25));
-  float hill1 = 0.9 * hill(q, center1, vec2(0.25, 0.24));
-  float hill2 = 0.85 * hill(q, center2, vec2(0.19, 0.22));
-  float hill3 = 0.8 * hill(q, center3, vec2(0.34, 0.30));
-  float field = hill0 + hill1 + hill2 + hill3;
-  vec2 spiralCenter = (center0 * hill0 + center1 * hill1 + center2 * hill2 + center3 * hill3) / max(field, 0.00001);
+  float field = hill(q, center0, vec2(0.23, 0.25));
+  field += 0.9 * hill(q, center1, vec2(0.25, 0.24));
+  field += 0.85 * hill(q, center2, vec2(0.19, 0.22));
+  field += 0.8 * hill(q, center3, vec2(0.34, 0.30));
 
   // The cursor is an attractive hill, not a displacement that vanishes at rest.
   // Its moving footprint stretches along its spring velocity like a liquid neck.
@@ -78,11 +76,7 @@ void main() {
 
   // Height increases away from each crest: subtracting time sends bands outward.
   float height = -log(max(field, 0.00001));
-  vec2 spiralDelta = q - spiralCenter;
-  float angle = atan(spiralDelta.y, spiralDelta.x);
-  float turn = fract((angle + 4.712389) / 6.283185);
-  float twist = (1.0 - u_build) * 1.25;
-  float elevation = height * 1.4 + turn * twist - u_time * 0.105;
+  float elevation = height * 1.4 - u_time * 0.105;
   float band = floor(elevation + 0.5);
   float distanceToBand = abs(elevation - band);
   float travelling = 0.5 + 0.5 * sin(q.x * 3.0 - q.y * 2.8 + band * 1.7 + u_time * 0.12);
@@ -92,10 +86,8 @@ void main() {
   float ribbon = 1.0 - smoothstep(max(0.0, halfWidth - aa), halfWidth + aa, distanceToBand);
   ribbon *= smoothstep(0.0, 0.08, envelope);
 
-  float downhill = max(height, 0.0);
-  float spiralHeight = downhill + turn * 0.9 * smoothstep(0.0, 0.2, downhill);
-  float buildFront = -0.12 + u_build * 5.15;
-  float build = 1.0 - smoothstep(buildFront - 0.08, buildFront + 0.08, spiralHeight);
+  float buildFront = -0.12 + u_build * 4.35;
+  float build = 1.0 - smoothstep(buildFront - 0.1, buildFront + 0.1, height);
 
   float glyph = floor(ribbon * 9.0 + 0.5);
   vec2 uv = fract(gl_FragCoord.xy / cell);
