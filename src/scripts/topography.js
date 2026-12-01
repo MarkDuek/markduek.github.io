@@ -12,7 +12,10 @@ function start() {
     stencil: false,
     powerPreference: "low-power",
   });
-  if (!context || !context.getExtension("OES_standard_derivatives")) return;
+  if (!context || !context.getExtension("OES_standard_derivatives")) {
+    surface.dataset.state = "fallback";
+    return;
+  }
   const gl = context;
 
   /** @param {number} type @param {string} source */

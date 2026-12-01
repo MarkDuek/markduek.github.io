@@ -21,6 +21,7 @@ import renderer from "../scripts/topography.js?raw";
   </svg>
   <canvas id="terrain-canvas" aria-hidden="true"></canvas>
 </div>
+<noscript><style>#topography .fallback { visibility: visible; }</style></noscript>
 
 <script is:inline id="terrain-vertex" type="x-shader/x-vertex" set:html={vertexSource} />
 <script is:inline id="terrain-fragment" type="x-shader/x-fragment" set:html={fragmentSource} />
