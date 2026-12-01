@@ -30,9 +30,8 @@ import ShaderCanvas from "../components/ShaderCanvas.astro";
         software, and experimenting with new ideas.
       </p>
       <nav aria-label="Main navigation">
-        <a href="/"><span class="link-label"><span aria-hidden="true">01</span> About</span></a>
-        <a href="/projects/"><span class="link-label"><span aria-hidden="true">02</span> Projects</span></a>
-        <a href="/documents/MarkDuek_CV_2026.pdf" download><span class="link-label"><span aria-hidden="true">03</span> Curriculum Vitae</span></a>
+        <a href="/projects/">.Projects</a>
+        <a href="/documents/MarkDuek_CV_2026.pdf" download>.Curriculum Vitae</a>
       </nav>
     </section>
     <nav class="social-links" aria-label="Social links">
@@ -128,14 +127,14 @@ import ShaderCanvas from "../components/ShaderCanvas.astro";
   nav {
     display: flex;
     flex-wrap: wrap;
-    justify-content: space-between;
-    column-gap: 0.5rem;
+    justify-content: flex-start;
+    column-gap: 1rem;
     width: 100%;
     max-width: calc(100vw - 2 * clamp(1.5rem, 5vw, 5rem));
     margin-top: 1rem;
     font-family: inherit;
     font-size: 0.875rem;
-    font-weight: 900;
+    font-weight: 700;
     line-height: 1.5;
     letter-spacing: -0.025em;
     text-align: left;
@@ -153,14 +152,6 @@ import ShaderCanvas from "../components/ShaderCanvas.astro";
     transition: color 150ms ease, transform 150ms ease;
   }
 
-  .link-label {
-    display: grid;
-    grid-template-columns: 2ch auto;
-    column-gap: 0.4rem;
-    width: max-content;
-    background: #f7f6f0;
-  }
-
   a:hover,
   a:focus-visible {
     color: #b22222;
@@ -173,27 +164,26 @@ import ShaderCanvas from "../components/ShaderCanvas.astro";
     padding: 2rem clamp(1.5rem, 5vw, 5rem);
     background: #f7f6f0;
     color: #22291e;
-    font-family: "Arial Black", Arial, Helvetica, sans-serif;
-    font-weight: 900;
+    font-family: "Space Mono", monospace;
+    font-weight: 400;
   }
 
   .about h2 {
     margin: 0;
     font-size: 1.75rem;
-    font-weight: 900;
+    font-weight: 700;
     line-height: 1;
     letter-spacing: -0.04em;
   }
 
   .about p {
     margin: 0.75rem 0 0;
-    font-family: Arial, Helvetica, sans-serif;
+    font-family: inherit;
     font-size: 0.875rem;
     font-weight: 400;
     line-height: 1.1;
     letter-spacing: -0.025em;
     text-align: justify;
-    text-transform: uppercase;
     hyphens: auto;
   }
 
