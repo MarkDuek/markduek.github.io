@@ -3,7 +3,6 @@ precision highp float;
 
 uniform vec2 u_resolution;
 uniform float u_time;
-uniform float u_build;
 uniform vec4 u_pointer;
 uniform float u_strength;
 
@@ -60,10 +59,11 @@ void main() {
   vec2 center1 = extent * vec2(0.92, 0.53) + 0.06 * vec2(cos(t * 0.8), sin(t));
   vec2 center2 = extent * vec2(0.69, 0.85) + 0.04 * vec2(sin(t * 0.7), -cos(t));
   vec2 center3 = extent * vec2(1.12, 0.12);
-  float field = hill(q, center0, vec2(0.23, 0.25));
-  field += 0.9 * hill(q, center1, vec2(0.25, 0.24));
-  field += 0.85 * hill(q, center2, vec2(0.19, 0.22));
-  field += 0.8 * hill(q, center3, vec2(0.34, 0.30));
+  float spawn = 1.0 - exp(-u_time * 1.4);
+  float field = hill(q, center0, mix(vec2(0.008), vec2(0.23, 0.25), spawn));
+  field += 0.9 * hill(q, center1, mix(vec2(0.008), vec2(0.25, 0.24), spawn));
+  field += 0.85 * hill(q, center2, mix(vec2(0.008), vec2(0.19, 0.22), spawn));
+  field += 0.8 * hill(q, center3, mix(vec2(0.008), vec2(0.34, 0.30), spawn));
 
   // The cursor is an attractive hill, not a displacement that vanishes at rest.
   // Its moving footprint stretches along its spring velocity like a liquid neck.
@@ -86,13 +86,10 @@ void main() {
   float ribbon = 1.0 - smoothstep(max(0.0, halfWidth - aa), halfWidth + aa, distanceToBand);
   ribbon *= smoothstep(0.0, 0.08, envelope);
 
-  float buildFront = -0.12 + u_build * 4.35;
-  float build = 1.0 - smoothstep(buildFront - 0.1, buildFront + 0.1, height);
-
   float glyph = floor(ribbon * 9.0 + 0.5);
   vec2 uv = fract(gl_FragCoord.xy / cell);
   float ink = texture2D(u_glyphs, vec2((glyph + uv.x) / 10.0, 1.0 - uv.y)).r;
   vec3 ivory = vec3(247.0, 246.0, 240.0) / 255.0;
   // Ivory cell backgrounds preserve character shapes beneath the blended title.
-  gl_FragColor = vec4(ivory * (1.0 - ink), step(0.01, ribbon) * build);
+  gl_FragColor = vec4(ivory * (1.0 - ink), step(0.01, ribbon));
 }
