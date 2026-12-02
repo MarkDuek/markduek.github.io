@@ -71,7 +71,7 @@ void main() {
   vec2 axis = normalize(u_pointer.zw + vec2(0.0001, 0.0));
   vec2 delta = p - u_pointer.xy;
   vec2 pull = vec2(dot(delta, axis), dot(delta, vec2(-axis.y, axis.x)));
-  pull /= vec2(0.075 + speed * 0.065, 0.065 + speed * 0.012);
+  pull /= vec2(0.064 + speed * 0.055, 0.055 + speed * 0.010);
   field += u_strength * 0.32 * exp(-dot(pull, pull));
 
   // Height increases away from each crest: subtracting time sends bands outward.
